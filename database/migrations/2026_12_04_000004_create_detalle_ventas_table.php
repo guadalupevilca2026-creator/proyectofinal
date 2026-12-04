@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up():void { if(!Schema::hasTable('detalle_ventas')) Schema::create('detalle_ventas',function(Blueprint $t){$t->integer('id')->autoIncrement();$t->integer('venta_id')->index();$t->integer('producto_id')->nullable()->index();$t->integer('cantidad');$t->decimal('precio',10,2);$t->decimal('subtotal',10,2);$t->foreign('venta_id')->references('id')->on('ventas')->cascadeOnDelete();$t->foreign('producto_id')->references('id')->on('productos')->nullOnDelete();}); } public function down():void { Schema::dropIfExists('detalle_ventas'); } };
